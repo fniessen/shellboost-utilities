@@ -27,7 +27,7 @@ INTERVAL=5
 LOGFILE="$HOME/network-monitor.csv"
 
 TARGETS=(
-    "192.168.2.1"
+    # "192.168.2.1"
     "192.168.0.1"
     "8.8.8.8"
 )
