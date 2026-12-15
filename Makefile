@@ -1,7 +1,7 @@
 .DEFAULT_GOAL := help
-.PHONY: help all lint-shell
+.PHONY: help all check lint-shell
 
-# Show this help.
+# Show available targets.
 help:
 	@printf '%s\n' "Usage: make TARGET" "" "Targets:"
 	@awk '\
@@ -20,7 +20,10 @@ help:
 	{ description = "" }' [Mm]akefile
 
 # Run all available checks.
-all: lint-shell
+all: check
+
+# Run all project checks.
+check: lint-shell
 
 # Run ShellCheck on shell scripts in the repository.
 lint-shell:
