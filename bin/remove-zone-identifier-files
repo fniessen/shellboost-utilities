@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-#? remove-zone-identifier-files, Time-stamp: <2026-08-10 Mon 11:46>
+#? remove-zone-identifier-files, Time-stamp: <2026-12-17 Thu 09:39>
 #? Copyright (C) 2023-2026 Fabrice Niessen. All rights reserved.
 #?
 #? License GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>.
@@ -14,6 +14,15 @@
 ##? Options:
 ##?   -h, --help                    display this help and exit
 ##?   -V, --version                 display version information and exit
+##?
+##? Preventing Windows from adding Zone.Identifier information:
+##?
+##? - Set SaveZoneInformation to 1 under
+##?   HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Policies\Attachments
+##?
+##? - Alternatively, in gpedit.msc enable:
+##?   User Configuration | Administrative Templates | Windows Components |
+##?   Attachment Manager | Do not preserve zone information in file attachments
 
 # Exit on undefined variables and pipeline errors.
 set -uo pipefail
